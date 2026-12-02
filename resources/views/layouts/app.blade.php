@@ -26,9 +26,9 @@
     @vite('resources/css/app.css')
     @stack('scripts')
 
-    @if (app()->environment('production'))
+    @production
         <script src="https://cdn.usefathom.com/script.js" data-site="MKBAABBX" defer></script>
-    @endif
+    @endproduction
 </head>
 <body>
     <x-community-banner />
