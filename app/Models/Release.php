@@ -2,17 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Appends;
+use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+#[Guarded('id')]
+#[Appends('needs_patch', 'needs_upgrade', 'changelog_url')]
 class Release extends Model
 {
     use HasFactory;
-
-    protected $guarded = ['id'];
-
-    protected $appends = ['needs_patch', 'needs_upgrade', 'changelog_url'];
 
     public function getNeedsUpgradeAttribute()
     {
